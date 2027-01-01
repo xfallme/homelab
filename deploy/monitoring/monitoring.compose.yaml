@@ -1,6 +1,8 @@
 services:
   dozzle:
     image: amir20/dozzle:v11.3.5-alpine
+    hostname: dozzle
+    restart: unless-stopped
     networks:
       - proxy_network
     environment:

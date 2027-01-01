@@ -1,6 +1,6 @@
 services:
   homeassistant-core:
-    image: ghcr.io/home-assistant/home-assistant:2026.8.3
+    image: ghcr.io/home-assistant/home-assistant:2026.12.4
     hostname: homeassistant-core
     restart: unless-stopped
     networks:

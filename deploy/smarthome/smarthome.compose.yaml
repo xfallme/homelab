@@ -4,9 +4,9 @@ services:
     hostname: homeassistant-core
     restart: unless-stopped
     networks:
-      - proxy_network
-      - internal
-      - iot_lan:
+      proxy_network:
+      internal:
+      iot_lan:
           ipv4_address: 10.14.30.20
     user: 1000:1000
     environment:

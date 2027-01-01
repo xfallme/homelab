@@ -1,0 +1,8 @@
+- name: Bootstrap doco-cd
+  hosts: sierra-docker01
+
+  tasks:
+    - name: Run bootstrap-cd.sh script
+      ansible.builtin.script:
+        cmd: bootstrap-cd.sh
+      

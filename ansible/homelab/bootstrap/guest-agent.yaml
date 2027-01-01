@@ -1,5 +1,5 @@
 - name: Install latest guest agent
-  hosts: swarm
+  hosts: docker
   become: true
   
   tasks:

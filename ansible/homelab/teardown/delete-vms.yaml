@@ -1,29 +1,28 @@
-- name: Stop and delete swarm VMs
+- name: Stop and delete docker VMs
   hosts: localhost
   gather_facts: false
 
   vars:
-    proxmox_node: "apollo"
+    proxmox_node: "selene"
     proxmox_api_host: "10.14.20.10"
     proxmox_api_user: "root@pam"
 
-    vmid_base: 111
+    vmid_base: 101
 
   tasks:
-
-    - name: Build swarm VM list from inventory
+    - name: Build docker VM list from inventory
       set_fact:
-        swarm_vms: >-
+        docker_vms: >-
           {{
-            groups['swarm']
-            | zip(range(vmid_base, vmid_base + groups['swarm']|length))
+            (groups['docker'] | intersect(groups['sierra']))
+            | zip(range(vmid_base, vmid_base + (groups['docker'] | intersect(groups['sierra']) | length)))
             | list
           }}
 
     - name: Get Proxmox API credentials from 1Password
       set_fact:
-        proxmox_api_token_id: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Skynet)', field='username', vault='Hosting') }}"
-        proxmox_api_token_secret: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Skynet)', field='password', vault='Hosting') }}"
+        proxmox_api_token_id: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Selene)', field='username', vault='Hosting') }}"
+        proxmox_api_token_secret: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Selene)', field='password', vault='Hosting') }}"
 
     - name: Stop VMs
       community.proxmox.proxmox_kvm:
@@ -35,7 +34,7 @@
         vmid: "{{ item.1 }}"
         state: stopped
         validate_certs: false
-      loop: "{{ swarm_vms }}"
+      loop: "{{ docker_vms }}"
       delegate_to: localhost
       ignore_errors: true
 
@@ -49,5 +48,5 @@
         vmid: "{{ item.1 }}"
         state: absent
         validate_certs: false
-      loop: "{{ swarm_vms }}"
+      loop: "{{ docker_vms }}"
       delegate_to: localhost

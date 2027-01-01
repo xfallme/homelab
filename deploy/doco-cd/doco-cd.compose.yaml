@@ -2,7 +2,7 @@ services:
   doco-cd:
     image: ghcr.io/kimdre/doco-cd:0.145.1@sha256:33a8660fdc6670fcbdb101020d80b4a852b0ee86febc0ba9bba2ba0dcfd21173
     hostname: doco-cd
-    restart: unless-stopped
+    restart: always
     networks:
       - external_proxy_network
       - apprise_network

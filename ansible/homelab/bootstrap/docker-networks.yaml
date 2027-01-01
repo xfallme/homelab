@@ -6,7 +6,7 @@
       community.docker.docker_network:
         name: "{{ item }}"
         state: present
-        driver: overlay
+        driver: bridge
       loop:
         - proxy_network
         - external_proxy_network

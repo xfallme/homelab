@@ -1,21 +1,27 @@
-pve:
+all:
   children:
     sierra:
       hosts:
         selene:
           ansible_host: 10.14.20.10
+        sierra-docker01:
+          ansible_host: 10.14.20.20
+          ansible_user: serveradmin
+
     kilo:
       hosts:
         kronos:
           ansible_host: 10.11.20.10
-
-docker:
-  children:
-    sierra:
-      hosts:
-        sierra-docker01:
-          ansible_host: 10.14.20.20
-    kilo:
-      hosts:
         kilo-docker01:
           ansible_host: 10.11.20.20
+          ansible_user: serveradmin
+
+    pve:
+      hosts:
+        selene:
+        kronos:
+
+    docker:
+      hosts:
+        sierra-docker01:
+        kilo-docker01:

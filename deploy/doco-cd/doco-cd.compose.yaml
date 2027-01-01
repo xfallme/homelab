@@ -43,10 +43,10 @@ networks:
 
 secrets:
   git_access_token:
-    external: true
+    file: /opt/doco-cd/secrets/git-access-token
   1password_service_account_token:
-    external: true
+    file: /opt/doco-cd/secrets/1password-service-account-token
   webhook_secret:
-    external: true
+    file: /opt/doco-cd/secrets/webhook-secret
   apprise_notify_urls:
-    external: true
+    file: /opt/doco-cd/secrets/apprise-notify-urls

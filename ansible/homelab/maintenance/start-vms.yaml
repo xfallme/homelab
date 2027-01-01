@@ -10,15 +10,15 @@
     proxmox_api_token_id: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Selene)', field='username', vault='Hosting') }}"
     proxmox_api_token_secret: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Selene)', field='password', vault='Hosting') }}"
 
-    vmid_base: 111
+    vmid_base: 101
 
   tasks:
     - name: Build docker VM list from inventory
       set_fact:
         docker_vms: >-
           {{
-            groups['docker.sierra']
-            | zip(range(vmid_base, vmid_base + groups['docker.sierra']|length))
+            (groups['docker'] | intersect(groups['sierra']))
+            | zip(range(vmid_base, vmid_base + (groups['docker'] | intersect(groups['sierra']) | length)))
             | list
           }}
     

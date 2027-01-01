@@ -1,4 +1,4 @@
-- import_playbook: bootstrap/create-vms.yaml
+#- import_playbook: bootstrap/create-vms.yaml
 - import_playbook: maintenance/start-vms.yaml
 - import_playbook: maintenance/apt.yaml
 - import_playbook: maintenance/apt-dist.yaml
@@ -6,10 +6,7 @@
 - import_playbook: bootstrap/guest-agent.yaml
 - import_playbook: bootstrap/docker.yaml
 - import_playbook: maintenance/reboot.yaml
-- import_playbook: bootstrap/docker-swarm.yaml
 - import_playbook: bootstrap/docker-secrets.yaml
 - import_playbook: bootstrap/docker-networks.yaml
-- import_playbook: bootstrap/dird.yaml
-- import_playbook: bootstrap/connect-nfs.yaml
 - import_playbook: maintenance/reboot.yaml
 - import_playbook: bootstrap/bootstrap-cd.yaml

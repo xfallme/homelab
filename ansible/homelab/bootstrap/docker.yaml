@@ -1,0 +1,32 @@
+- name: Install and configure Docker
+  hosts: docker
+  become: true
+  
+  roles:
+    - geerlingguy.docker
+
+  tasks:
+    - name: Add user to docker group
+      user:
+        name: "serveradmin"
+        groups: "docker"
+        append: true
+
+    - name: Enable and start docker
+      service:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Test docker
+      command: docker version
+
+    - name: Create Docker application directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: serveradmin
+        group: serveradmin
+        mode: "0755"
+      loop:
+        - /mnt/docker-data

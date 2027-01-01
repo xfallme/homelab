@@ -30,7 +30,7 @@ services:
       - apprise_notify_urls
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /mnt/swarm-data/doco-cd/data:/data
+      - /mnt/docker-data/doco-cd/data:/data
     healthcheck:
       test: [ "CMD", "/healthcheck" ]
       start_period: 60s # higher because of 1password

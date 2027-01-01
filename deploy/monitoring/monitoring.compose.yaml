@@ -25,7 +25,7 @@ services:
       caddy.import: tinyauth_forwarder *
 
   apprise:
-    image: caronc/apprise:v1.5.4
+    image: caronc/apprise:2.5.0
     hostname: apprise
     restart: unless-stopped
     user: "1000:1000"

@@ -36,7 +36,7 @@ services:
       caddy.import: tinyauth_forwarder *
 
   mosquitto:
-    image: eclipse-mosquitto:2.1.2-alpine
+    image: eclipse-mosquitto:2.1.4-alpine
     hostname: mosquitto
     restart: unless-stopped
     networks:

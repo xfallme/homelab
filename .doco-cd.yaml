@@ -41,27 +41,27 @@ external_secrets:
   EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
   SITE_EXTERNAL_DOMAIN: "op://GitOps/Data/site_external_domain" # for now static
   CLOUDFLARE_API_TOKEN: "op://GitOps/CADDY_CLOUDFLARE_API_TOKEN/credential"
-# ---
-# # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-# name: sso
-# working_dir: /deploy/sso
-# compose_files:
-#   - sso.compose.yaml
-# reference: refs/heads/main
-# webhook_filter: ^refs/heads/main$
-# external_secrets:
-#   EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
-#   POCKET_ID_ENCRYPTION_KEY: "op://GitOps/POCKET_ID_ENCRYPTION_KEY/credential"
-#   POCKET_ID_MAXMIND_GEOLITE_LICENSE_KEY: "op://GitOps/POCKET_ID_MAXMIND_GEOLITE_LICENSE_KEY/credential"
-#   LLDAP_JWT_SECRET: "op://GitOps/LLDAP_JWT_SECRET/credential"
-#   LLDAP_KEY_SEED: "op://GitOps/LLDAP_KEY_SEED/credential"
-#   LLDAP_BASE_DN: "op://GitOps/Data/ldap_base_dn"
-#   POCKET_ID_LDAP_BIND_DN: "op://GitOps/POCKET_ID_LDAP/BIND_DN"
-#   POCKET_ID_LDAP_BIND_PASSWORD: "op://GitOps/POCKET_ID_LDAP/BIND_PASSWORD"
-#   SMTP_USER: "op://GitOps/SMTP/USER"
-#   SMTP_PASSWORD: "op://GitOps/SMTP/PASSWORD"
-#   TINYAUTH_OAUTH_PROVIDER_CLIENTID: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientId"
-#   TINYAUTH_OAUTH_PROVIDER_CLIENTSECRET: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientSecret"
+---
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: sso
+working_dir: /deploy/sso
+compose_files:
+  - sso.compose.yaml
+reference: refs/heads/main
+webhook_filter: ^refs/heads/main$
+external_secrets:
+  EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
+  POCKET_ID_ENCRYPTION_KEY: "op://GitOps/POCKET_ID_ENCRYPTION_KEY/credential"
+  POCKET_ID_MAXMIND_GEOLITE_LICENSE_KEY: "op://GitOps/POCKET_ID_MAXMIND_GEOLITE_LICENSE_KEY/credential"
+  LLDAP_JWT_SECRET: "op://GitOps/LLDAP_JWT_SECRET/credential"
+  LLDAP_KEY_SEED: "op://GitOps/LLDAP_KEY_SEED/credential"
+  LLDAP_BASE_DN: "op://GitOps/Data/ldap_base_dn"
+  POCKET_ID_LDAP_BIND_DN: "op://GitOps/POCKET_ID_LDAP/BIND_DN"
+  POCKET_ID_LDAP_BIND_PASSWORD: "op://GitOps/POCKET_ID_LDAP/BIND_PASSWORD"
+  SMTP_USER: "op://GitOps/SMTP/USER"
+  SMTP_PASSWORD: "op://GitOps/SMTP/PASSWORD"
+  TINYAUTH_OAUTH_PROVIDER_CLIENTID: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientId"
+  TINYAUTH_OAUTH_PROVIDER_CLIENTSECRET: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientSecret"
 # ---
 # # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
 # name: homeassistant

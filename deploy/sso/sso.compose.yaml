@@ -1,6 +1,10 @@
 services:
   pocket-id:
     image: ghcr.io/pocket-id/pocket-id:v2.19.2-distroless
+    hostname: pocket-id
+    restart: unless-stopped
+    depends_on:
+      - lldap
     networks:
       - proxy_network
       - internal
@@ -42,27 +46,26 @@ services:
       LDAP_ATTRIBUTE_GROUP_NAME: cn
       LDAP_ADMIN_GROUP_NAME: pocketid_admin
     volumes:
-      - /mnt/swarm-data/sso/pocket-id:/app/data
+      - /mnt/docker-data/sso/pocket-id:/app/data
     healthcheck:
       test: [ "CMD", "/app/pocket-id", "healthcheck" ]
       interval: 1m30s
       timeout: 5s
       retries: 2
       start_period: 10s
-    deploy:
-      replicas: 1
-      labels:
-        caddy: https://sso.$EXTERNAL_DOMAIN
-        caddy.reverse_proxy: "{{upstreams 1411}}"
+    labels:
+      caddy: https://sso.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 1411}}"
 
   lldap:
     image: lldap/lldap:v0.6.3-alpine-rootless
     hostname: lldap
+    restart: unless-stopped
     networks:
       - proxy_network
       - internal
     volumes:
-      - /mnt/swarm-data/sso/lldap:/data
+      - /mnt/docker-data/sso/lldap:/data
     environment:
       TZ: Europe/Vienna
       UID: 1000
@@ -80,21 +83,22 @@ services:
       LLDAP_SMTP_OPTIONS__USER: $SMTP_USER
       LLDAP_SMTP_OPTIONS__PASSWORD: $SMTP_PASSWORD
       LLDAP_SMTP_OPTIONS__FROM: SSO Admin <admin@$EXTERNAL_DOMAIN>
-    deploy:
-      replicas: 1
-      labels:
-        caddy: https://lldap.$EXTERNAL_DOMAIN
-        caddy.reverse_proxy: "{{upstreams 17170}}"
+    labels:
+      caddy: https://lldap.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 17170}}"
 
   tinyauth:
     image: ghcr.io/tinyauthapp/tinyauth:v5.2.0-distroless
     hostname: tinyauth
+    restart: unless-stopped
+    depends_on:
+      - pocket-id
     networks:
       - proxy_network
     environment:
       TZ: Europe/Vienna
       TINYAUTH_APPURL: https://tinyauth.$EXTERNAL_DOMAIN
-      TINYAUTH_AUTH_TRUSTEDPROXIES: 10.0.2.0/24
+      TINYAUTH_AUTH_TRUSTEDPROXIES: 10.0.2.0/24 # todo??
       TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID: $TINYAUTH_OAUTH_PROVIDER_CLIENTID
       TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET: $TINYAUTH_OAUTH_PROVIDER_CLIENTSECRET
       TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL: https://sso.$EXTERNAL_DOMAIN/authorize
@@ -108,14 +112,11 @@ services:
       TINYAUTH_APPS_Z2M_OAUTH_GROUPS: z2m_admin
       TINYAUTH_APPS_DOZZLE_CONFIG_DOMAIN: dozzle.$EXTERNAL_DOMAIN
       TINYAUTH_APPS_DOZZLE_OAUTH_GROUPS: swarm_admin
-    deploy:
-      replicas: 1
-      labels:
-        caddy: https://tinyauth.$EXTERNAL_DOMAIN
-        caddy.reverse_proxy: "{{upstreams 3000}}"
+    labels:
+      caddy: https://tinyauth.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 3000}}"
 
 networks:
   proxy_network:
     external: true
   internal:
-    driver: overlay

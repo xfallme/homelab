@@ -1,5 +1,5 @@
-- name: Shutdown swarm nodes
-  hosts: swarm
+- name: Shutdown docker nodes
+  hosts: docker
   gather_facts: false
   become: true
 

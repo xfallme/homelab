@@ -1,5 +1,5 @@
 - name: set timezone
-  hosts: swarm
+  hosts: docker
   become: true
   gather_facts: false
   

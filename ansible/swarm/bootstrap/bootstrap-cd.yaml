@@ -1,10 +1,10 @@
-- name: Bootstrap doco-cd to swarm
-  hosts: swarm01
+- name: Bootstrap doco-cd
+  hosts: selene-docker01
 
   tasks:
     - name: Checkout GitOps repository
       ansible.builtin.git:
-        repo: 'https://github.com/xfallme/homelab-swarm.git'
+        repo: 'https://github.com/xfallme/homelab.git'
         dest: /tmp/checkout
 
     - name: Install Python packages for

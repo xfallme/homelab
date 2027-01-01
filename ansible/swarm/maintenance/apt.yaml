@@ -1,5 +1,5 @@
 - name: APT update/upgrade
-  hosts: swarm
+  hosts: docker
   become: true
   
   tasks:

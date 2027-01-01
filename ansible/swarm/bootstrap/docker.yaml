@@ -1,5 +1,5 @@
 - name: Install and configure Docker
-  hosts: swarm
+  hosts: docker
   become: true
   
   roles:

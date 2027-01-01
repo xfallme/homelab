@@ -3,22 +3,22 @@
   gather_facts: false
 
   vars:
-    proxmox_node: "apollo"
+    proxmox_node: "selene"
     proxmox_api_host: "10.14.20.10"
 
     proxmox_api_user: "root@pam"
-    proxmox_api_token_id: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Skynet)', field='username', vault='Hosting') }}"
-    proxmox_api_token_secret: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Skynet)', field='password', vault='Hosting') }}"
+    proxmox_api_token_id: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Selene)', field='username', vault='Hosting') }}"
+    proxmox_api_token_secret: "{{ lookup('community.general.onepassword', 'Proxmox API Key (Selene)', field='password', vault='Hosting') }}"
 
     vmid_base: 111
 
   tasks:
-    - name: Build swarm VM list from inventory
+    - name: Build docker VM list from inventory
       set_fact:
-        swarm_vms: >-
+        docker_vms: >-
           {{
-            groups['swarm']
-            | zip(range(vmid_base, vmid_base + groups['swarm']|length))
+            groups['docker.sierra']
+            | zip(range(vmid_base, vmid_base + groups['docker.sierra']|length))
             | list
           }}
     
@@ -32,7 +32,7 @@
         vmid: "{{ item.1 }}"
         state: started
         validate_certs: false
-      loop: "{{ swarm_vms }}"
+      loop: "{{ docker_vms }}"
       delegate_to: localhost
 
     - name: Wait for VMs to boot
@@ -41,4 +41,4 @@
         port: 22
         state: present
         timeout: 600
-      loop: "{{ swarm_vms }}"
+      loop: "{{ docker_vms }}"

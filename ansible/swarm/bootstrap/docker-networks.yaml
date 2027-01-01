@@ -1,5 +1,5 @@
 - name: Create required external networks
-  hosts: swarm01
+  hosts: docker
 
   tasks:    
     - name: Create required external networks

@@ -1,6 +1,8 @@
 services:
   mealie:
     image: ghcr.io/mealie-recipes/mealie:v3.31.0
+    hostname: mealie
+    restart: unless-stopped
     networks:
       - proxy_network
     user: 1000:1000
@@ -18,15 +20,10 @@ services:
       OIDC_ADMIN_GROUP: mealie_admin
       OIDC_PROVIDER_NAME: Pocket ID
     volumes:
-      - /mnt/swarm-data/mealie/data:/app/data
-    deploy:
-      replicas: 1
-      resources:
-        limits:
-          memory: 1000M
-      labels:
-        caddy: https://mealie.${EXTERNAL_DOMAIN}
-        caddy.reverse_proxy: "{{upstreams 9000}}"
+      - /mnt/docker-data/mealie/data:/app/data
+    labels:
+      caddy: https://mealie.${EXTERNAL_DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 9000}}"
 
 networks:
   proxy_network:

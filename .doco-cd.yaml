@@ -6,14 +6,6 @@ compose_files:
 timeout: 120
 reference: refs/heads/main
 webhook_filter: ^refs/heads/main$
-# ---
-# # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-# name: apprise
-# working_dir: /deploy/apprise
-# compose_files:
-#   - apprise.compose.yaml
-# reference: refs/heads/main
-# webhook_filter: ^refs/heads/main$
 ---
 # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
 name: test
@@ -84,13 +76,13 @@ external_secrets:
   EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
   MEALIE_OAUTH_PROVIDER_CLIENTID: "op://GitOps/MEALIE_OAUTH_PROVIDER/clientId"
   MEALIE_OAUTH_PROVIDER_CLIENTSECRET: "op://GitOps/MEALIE_OAUTH_PROVIDER/clientSecret"
-# ---
-# # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-# name: monitoring
-# working_dir: /deploy/monitoring
-# compose_files:
-#   - monitoring.compose.yaml
-# reference: refs/heads/main
-# webhook_filter: ^refs/heads/main$
-# external_secrets:
-#   EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
+---
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: monitoring
+working_dir: /deploy/monitoring
+compose_files:
+  - monitoring.compose.yaml
+reference: refs/heads/main
+webhook_filter: ^refs/heads/main$
+external_secrets:
+  EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"

@@ -5,29 +5,47 @@ services:
       - proxy_network
       - dozzle
     environment:
-      DOZZLE_MODE: swarm
       DOZZLE_AUTH_PROVIDER: forward-proxy
       DOZZLE_ENABLE_ACTIONS: "false"
       DOZZLE_ENABLE_SHELL: "false"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /opt/swarm-data/dozzle/data:/data
+      - /mnt/docker-data/monitoring/dozzle/data:/data
     healthcheck:
       test: ["CMD", "/dozzle", "healthcheck"]
       interval: 3s
       timeout: 30s
       retries: 5
       start_period: 30s
-    deploy:
-      mode: global
-      labels:
-        caddy: https://dozzle.$EXTERNAL_DOMAIN
-        caddy.reverse_proxy: "{{upstreams 8080}}"
-        caddy.reverse_proxy.flush_interval: -1
-        caddy.import: tinyauth_forwarder *
+    labels:
+      caddy: https://dozzle.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 8080}}"
+      caddy.reverse_proxy.flush_interval: -1
+      caddy.import: tinyauth_forwarder *
+
+  apprise:
+    image: caronc/apprise:v1.5.4
+    container_name: apprise
+    hostname: apprise
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - apprise_network
+    environment:
+      TZ: Europe/Vienna
+      APPRISE_STATEFUL_MODE: disabled
+      APPRISE_WORKER_COUNT: 1
+      APPRISE_API_ONLY: yes
+    volumes:
+      - /mnt/docker-data/monitoring/apprise/tmp:/tmp
 
 networks:
   proxy_network:
     external: true
-  dozzle:
-    driver: overlay
+  apprise_network:
+    external: true

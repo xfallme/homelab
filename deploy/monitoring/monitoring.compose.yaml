@@ -26,7 +26,6 @@ services:
 
   apprise:
     image: caronc/apprise:v1.5.4
-    container_name: apprise
     hostname: apprise
     restart: unless-stopped
     user: "1000:1000"
@@ -43,7 +42,7 @@ services:
       APPRISE_WORKER_COUNT: 1
       APPRISE_API_ONLY: yes
     volumes:
-      - /mnt/docker-data/monitoring/apprise/tmp:/tmp
+      - /opt/apprise/tmp:/tmp
 
 networks:
   proxy_network:

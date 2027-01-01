@@ -1,5 +1,5 @@
 - name: Bootstrap doco-cd
-  hosts: selene-docker01
+  hosts: sierra-docker01
 
   tasks:
     - name: Run bootstrap-cd.sh script

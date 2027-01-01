@@ -1,4 +1,4 @@
-#- import_playbook: bootstrap/create-vms.yaml
+- import_playbook: bootstrap/create-vms.yaml
 - import_playbook: maintenance/start-vms.yaml
 - import_playbook: maintenance/apt.yaml
 - import_playbook: maintenance/apt-dist.yaml

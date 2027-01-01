@@ -56,10 +56,10 @@ external_secrets:
   TINYAUTH_OAUTH_PROVIDER_CLIENTSECRET: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientSecret"
 ---
 # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-name: homeassistant
-working_dir: /deploy/homeassistant
+name: smarthome
+working_dir: /deploy/smarthome
 compose_files:
-  - homeassistant.compose.yaml
+  - smarthome.compose.yaml
 reference: refs/heads/main
 webhook_filter: ^refs/heads/main$
 external_secrets:

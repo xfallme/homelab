@@ -1,0 +1,55 @@
+services:
+  homeassistant-core:
+    image: ghcr.io/home-assistant/home-assistant:2026.8.3
+    hostname: homeassistant-core
+    restart: unless-stopped
+    networks:
+      - proxy_network
+      - internal
+    user: 1000:1000
+    environment:
+      TZ: Europe/Vienna
+    volumes:
+      - /mnt/docker-data/smarthome/homeassistant/config:/config
+      - /etc/localtime:/etc/localtime:ro
+    labels:
+      caddy: https://smarthome.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 8123}}"
+
+  z2m:
+    image: ghcr.io/koenkk/zigbee2mqtt:2.14.2
+    hostname: z2m
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    networks:
+      - proxy_network
+      - internal
+    user: 1000:1000
+    environment:
+      TZ: Europe/Vienna
+    volumes:
+      - /mnt/docker-data/smarthome/zigbee2mqtt:/app/data
+    labels:
+      caddy: z2m.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 8080}}"
+      caddy.import: tinyauth_forwarder *
+
+  mosquitto:
+    image: eclipse-mosquitto:2.1.2-alpine
+    hostname: mosquitto
+    restart: unless-stopped
+    networks:
+      - internal
+    user: 1000:1000
+    environment:
+      TZ: Europe/Vienna
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - /mnt/docker-data/smarthome/mosquitto/data:/mosquitto/data
+      - /mnt/docker-data/smarthome/mosquitto/log:/mosquitto/log
+
+networks:
+  proxy_network:
+    external: true
+  internal:

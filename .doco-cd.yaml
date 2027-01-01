@@ -54,16 +54,16 @@ external_secrets:
   SMTP_PASSWORD: "op://GitOps/SMTP/PASSWORD"
   TINYAUTH_OAUTH_PROVIDER_CLIENTID: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientId"
   TINYAUTH_OAUTH_PROVIDER_CLIENTSECRET: "op://GitOps/TINYAUTH_OAUTH_PROVIDER/clientSecret"
-# ---
-# # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-# name: homeassistant
-# working_dir: /deploy/homeassistant
-# compose_files:
-#   - homeassistant.compose.yaml
-# reference: refs/heads/main
-# webhook_filter: ^refs/heads/main$
-# external_secrets:
-#   EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
+---
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: homeassistant
+working_dir: /deploy/homeassistant
+compose_files:
+  - homeassistant.compose.yaml
+reference: refs/heads/main
+webhook_filter: ^refs/heads/main$
+external_secrets:
+  EXTERNAL_DOMAIN: "op://GitOps/Data/external_domain"
 ---
 # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
 name: mealie

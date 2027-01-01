@@ -2,6 +2,7 @@ services:
   socket-proxy:
     image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
     hostname: socket-proxy
+    restart: unless-stopped
     networks:
       - internal_docker-proxy
     environment:
@@ -18,12 +19,13 @@ services:
     volumes:
       - /var/run/docker.sock:/run/docker.sock
       - socket-proxy.run:/run/proxy/
-    deploy:
-      mode: global
 
   caddy:
     # build: ./caddy
     image: ghcr.io/xfallme/homelab-swarm-caddy:2.11.9
+    restart: unless-stopped
+    depends_on:
+      - socket-proxy
     ports:
       - 80:80/tcp # http
       - 80:80/udp # http3
@@ -42,47 +44,44 @@ services:
       CADDY_INGRESS_NETWORKS: proxy_network,external_proxy_network
     volumes:
       - socket-proxy.run:/var/run
-      - /mnt/swarm-data/reverse_proxy/caddy/data:/data
-      - /mnt/swarm-data/reverse_proxy/caddy/config:/config
-      - /mnt/swarm-data/reverse_proxy/caddy/logs:/var/log/caddy
+      - /mnt/docker-data/reverse_proxy/caddy/data:/data
+      - /mnt/docker-data/reverse_proxy/caddy/config:/config
+      - /mnt/docker-data/reverse_proxy/caddy/logs:/var/log/caddy
     security_opt:
       - no-new-privileges=true
-    deploy:
-      replicas: 1
-      placement:
-        constraints: [node.role == manager]
-      labels:
-        caddy.email: $EMAIL
-        caddy.crowdsec.api_url: http://crowdsec:8080
-        caddy.crowdsec.api_key: $CROWDSEC_API_KEY
-        caddy.crowdsec.appsec_url: http://crowdsec:7422
-        # For services only on internal domain that are tied to some local aspect (devices, etc.)
-        # They get a local DNS entry with service.local.example.org
-        caddy_1: https://*.$INTERNAL_DOMAIN:443
-        caddy_1.tls.dns: cloudflare $CLOUDFLARE_API_TOKEN
-        caddy_1.tls.propagation_delay: 2m
-        caddy_1.tls.resolvers: 1.1.1.1
-        # For services only on internal network but are listed under normal domain and services that are also accessible from the internet
-        caddy_2: https://*.$EXTERNAL_DOMAIN:443 https://*.$EXTERNAL_DOMAIN:44443
-        caddy_2.tls.dns: cloudflare $CLOUDFLARE_API_TOKEN
-        caddy_2.tls.propagation_delay: 2m
-        caddy_2.tls.resolvers: 1.1.1.1
-        caddy_2.@public.expression: "{http.request.local.port} == 44443"
-        caddy_2.route_0: "@public"
-        caddy_2.route_0.appsec:
-        caddy_2.route_0.crowdsec:
-        # Webhook endpoint for doco-cd, here because of the required secret lookup
-        caddy_3: https://gitops-$SITE_EXTERNAL_DOMAIN:44443
-        caddy_3.reverse_proxy: doco-cd:80 # can't use {{upstreams}} here
-        # Tinyauth forwarder for forward auth to services that don't support OIDC natively
-        caddy_4: (tinyauth_forwarder)
-        caddy_4.forward_auth: tinyauth:3000
-        caddy_4.forward_auth.uri: /api/auth/caddy
-        caddy_4.forward_auth.copy_headers: Remote-User Remote-Name Remote-Email Remote-Groups
+    labels:
+      caddy.email: $EMAIL
+      caddy.crowdsec.api_url: http://crowdsec:8080
+      caddy.crowdsec.api_key: $CROWDSEC_API_KEY
+      caddy.crowdsec.appsec_url: http://crowdsec:7422
+      # For services only on internal domain that are tied to some local aspect (devices, etc.)
+      # They get a local DNS entry with service.local.example.org
+      caddy_1: https://*.$INTERNAL_DOMAIN:443
+      caddy_1.tls.dns: cloudflare $CLOUDFLARE_API_TOKEN
+      caddy_1.tls.propagation_delay: 2m
+      caddy_1.tls.resolvers: 1.1.1.1
+      # For services only on internal network but are listed under normal domain and services that are also accessible from the internet
+      caddy_2: https://*.$EXTERNAL_DOMAIN:443 https://*.$EXTERNAL_DOMAIN:44443
+      caddy_2.tls.dns: cloudflare $CLOUDFLARE_API_TOKEN
+      caddy_2.tls.propagation_delay: 2m
+      caddy_2.tls.resolvers: 1.1.1.1
+      caddy_2.@public.expression: "{http.request.local.port} == 44443"
+      caddy_2.route_0: "@public"
+      caddy_2.route_0.appsec:
+      caddy_2.route_0.crowdsec:
+      # Webhook endpoint for doco-cd, here because of the required secret lookup
+      caddy_3: https://gitops-$SITE_EXTERNAL_DOMAIN:44443
+      caddy_3.reverse_proxy: doco-cd:80 # can't use {{upstreams}} here
+      # Tinyauth forwarder for forward auth to services that don't support OIDC natively
+      caddy_4: (tinyauth_forwarder)
+      caddy_4.forward_auth: tinyauth:3000
+      caddy_4.forward_auth.uri: /api/auth/caddy
+      caddy_4.forward_auth.copy_headers: Remote-User Remote-Name Remote-Email Remote-Groups
 
   crowdsec:
     image: crowdsecurity/crowdsec:v1.8.2
     hostname: crowdsec
+    restart: unless-stopped
     networks:
       - internal
     environment:
@@ -90,13 +89,11 @@ services:
       COLLECTIONS: crowdsecurity/caddy crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/http-cve crowdsecurity/whitelist-good-actors
     volumes:
       - ./crowdsec/acquis.yaml:/etc/crowdsec/acquis.yaml
-      - /mnt/swarm-data/reverse_proxy/caddy/logs:/var/log/caddy:ro
-      - /mnt/swarm-data/reverse_proxy/crowdsec/data:/var/lib/crowdsec/data/
-      - /mnt/swarm-data/reverse_proxy/crowdsec/config:/etc/crowdsec/
+      - /mnt/docker-data/reverse_proxy/caddy/logs:/var/log/caddy:ro
+      - /mnt/docker-data/reverse_proxy/crowdsec/data:/var/lib/crowdsec/data/
+      - /mnt/docker-data/reverse_proxy/crowdsec/config:/etc/crowdsec/
     security_opt:
       - no-new-privileges=true
-    deploy:
-      replicas: 1
 
 networks:
   proxy_network:
@@ -104,11 +101,8 @@ networks:
   external_proxy_network:
     external: true
   internal:
-    driver: overlay
   internal_docker-proxy:
-    driver: overlay
 
 volumes:
   socket-proxy.run:
     name: socket-proxy.run
-    driver: local

@@ -15,7 +15,7 @@ services:
       POLL_CONFIG: |
         - url: https://github.com/xfallme/homelab.git
           reference: main
-          interval: 24h
+          interval: 12h
       SECRET_PROVIDER: 1password
       SECRET_PROVIDER_ACCESS_TOKEN_FILE: /run/secrets/1password_service_account_token
       WEBHOOK_SECRET_FILE: /run/secrets/webhook_secret

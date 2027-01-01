@@ -6,6 +6,8 @@ services:
     networks:
       - proxy_network
       - internal
+      - iot_lan:
+          ipv4_address: 10.14.30.20
     user: 1000:1000
     environment:
       TZ: Europe/Vienna
@@ -53,3 +55,11 @@ networks:
   proxy_network:
     external: true
   internal:
+  iot_lan:
+    driver: macvlan
+    driver_opts:
+      parent: eth0
+    ipam:
+      config:
+        - subnet: 10.14.30.0/24
+          gateway: 10.14.30.1

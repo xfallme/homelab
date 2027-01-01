@@ -1,6 +1,6 @@
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.2-distroless
+    image: ghcr.io/pocket-id/pocket-id:v2.19.3-distroless
     hostname: pocket-id
     restart: unless-stopped
     depends_on:

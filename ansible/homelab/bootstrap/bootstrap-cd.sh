@@ -10,7 +10,7 @@ IMAGE="ghcr.io/kimdre/doco-cd:0.145.1"
 DATA_VOLUME="/mnt/docker-data/doco-cd"
 REPO_URL="https://github.com/xfallme/homelab.git"
 # Hosts that may receive GIT_ACCESS_TOKEN. Use the host of REPO_URL.
-GIT_ACCESS_TOKEN_FILE="${GIT_ACCESS_TOKEN_FILE:-"/opt/doco-cd/secrets/git-access-token"}"
+GIT_ACCESS_TOKEN=$(cat /opt/doco-cd/secrets/git-access-token)
 GIT_AUTH_DOMAINS="${GIT_AUTH_DOMAINS:-"- domains: [github.com]"}"
 
 mkdir -p "$DATA_VOLUME"
@@ -21,7 +21,7 @@ docker run --rm \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$DATA_VOLUME":/data \
   -e SELF_UPDATE_ENABLED=true \
-  -e GIT_ACCESS_TOKEN_FILE="${GIT_ACCESS_TOKEN_FILE:-}" \
+  -e GIT_ACCESS_TOKEN="${GIT_ACCESS_TOKEN:-}" \
   -e GIT_AUTH_DOMAINS="$GIT_AUTH_DOMAINS" \
   -e GIT_AUTH_ALLOW_ANY_HOST="${GIT_AUTH_ALLOW_ANY_HOST:-false}" \
   -e POLL_CONFIG="- url: $REPO_URL

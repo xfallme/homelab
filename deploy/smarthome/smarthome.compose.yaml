@@ -13,7 +13,7 @@ services:
       - /mnt/docker-data/smarthome/homeassistant/config:/config
       - /etc/localtime:/etc/localtime:ro
     labels:
-      caddy: https://smarthome.$EXTERNAL_DOMAIN
+      caddy: https://ha.$EXTERNAL_DOMAIN
       caddy.reverse_proxy: "{{upstreams 8123}}"
 
   z2m:

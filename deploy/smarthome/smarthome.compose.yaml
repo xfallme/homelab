@@ -68,25 +68,25 @@ services:
       caddy: https://music.$EXTERNAL_DOMAIN
       caddy.reverse_proxy: "{{upstreams 8095}}"
 
-    wyoming-piper-de:
-      image: rhasspy/wyoming-piper:2.5.7
-      hostname: wyoming-piper-de
-      restart: unless-stopped
-      networks:
-        - internal
-      volumes:
-        - /mnt/docker-data/smarthome/wyoming-piper-de/data:/data
-      command: ["--voice", "de_DE-thorsten-medium"]
+  wyoming-piper-de:
+    image: rhasspy/wyoming-piper:2.5.7
+    hostname: wyoming-piper-de
+    restart: unless-stopped
+    networks:
+      - internal
+    volumes:
+      - /mnt/docker-data/smarthome/wyoming-piper-de/data:/data
+    command: ["--voice", "de_DE-thorsten-medium"]
 
-    wyoming-whisper-de:
-      image: rhasspy/wyoming-whisper:3.13.0
-      hostname: wyoming-whisper-de
-      restart: unless-stopped
-      networks:
-        - internal
-      volumes:
-        - /mnt/docker-data/smarthome/wyoming-whisper-de/data:/data
-      command: ["--model", "small-int8", "--language", "de"]
+  wyoming-whisper-de:
+    image: rhasspy/wyoming-whisper:3.13.0
+    hostname: wyoming-whisper-de
+    restart: unless-stopped
+    networks:
+      - internal
+    volumes:
+      - /mnt/docker-data/smarthome/wyoming-whisper-de/data:/data
+    command: ["--model", "small-int8", "--language", "de"]
 
 networks:
   proxy_network:

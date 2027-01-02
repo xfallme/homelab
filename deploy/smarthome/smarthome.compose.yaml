@@ -51,6 +51,20 @@ services:
       - /mnt/docker-data/smarthome/mosquitto/data:/mosquitto/data
       - /mnt/docker-data/smarthome/mosquitto/log:/mosquitto/log
 
+  music-assistant-server:
+    image: ghcr.io/music-assistant/server:2.11.3
+    hostname: music-assistant-server
+    restart: unless-stopped
+    networks:
+      proxy_network:
+      internal:
+      iot_lan:
+          ipv4_address: 10.14.30.22
+    volumes:
+      - /mnt/docker-data/smarthome/music-assistant-server/data:/data/
+    environment:
+      LOG_LEVEL: info
+
 networks:
   proxy_network:
     external: true

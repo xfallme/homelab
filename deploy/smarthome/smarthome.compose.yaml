@@ -64,6 +64,9 @@ services:
       - /mnt/docker-data/smarthome/music-assistant-server/data:/data/
     environment:
       LOG_LEVEL: info
+    labels:
+      caddy: https://music.$EXTERNAL_DOMAIN
+      caddy.reverse_proxy: "{{upstreams 8095}}"
 
 networks:
   proxy_network:
